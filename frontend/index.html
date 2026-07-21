@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Segmentation Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-brand">
+        <svg class="navbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>Customer Segmentation Dashboard</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="dashboard">
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Key performance indicators">
+      <article class="kpi-card">
+        <div class="kpi-icon kpi-icon-customers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div class="kpi-content">
+          <p class="kpi-label">Total Customers</p>
+          <p class="kpi-value" id="kpi-total-customers">—</p>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-icon kpi-icon-revenue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"/>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <div class="kpi-content">
+          <p class="kpi-label">Total Revenue</p>
+          <p class="kpi-value" id="kpi-total-revenue">—</p>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-icon kpi-icon-monetary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+            <polyline points="17 6 23 6 23 12"/>
+          </svg>
+        </div>
+        <div class="kpi-content">
+          <p class="kpi-label">Average Monetary Value</p>
+          <p class="kpi-value" id="kpi-avg-monetary">—</p>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-icon kpi-icon-champions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+        <div class="kpi-content">
+          <p class="kpi-label">Champions</p>
+          <p class="kpi-value" id="kpi-champions">—</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Charts -->
+<section class="charts-grid" aria-label="Customer Charts">
+
+  <article class="chart-card">
+      <h2 class="card-title">Customers by Segment</h2>
+
+      <div class="chart-container">
+          <canvas id="customersChart"></canvas>
+      </div>
+  </article>
+
+  <article class="chart-card">
+      <h2 class="card-title">Revenue by Segment</h2>
+
+      <div class="chart-container">
+          <canvas id="revenueChart"></canvas>
+      </div>
+  </article>
+
+</section>
+
+    <!-- Segment Prediction -->
+    <section class="prediction-section" aria-label="Segment prediction">
+      <article class="prediction-card">
+        <h2 class="card-title">Segment Prediction</h2>
+        <p class="card-subtitle">Enter RFM values to predict the customer segment</p>
+
+        <form id="prediction-form" class="prediction-form">
+          <div class="form-group">
+            <label for="input-recency">Recency</label>
+            <input type="number" id="input-recency" name="recency" min="0" step="1" placeholder="Days since last purchase" required>
+          </div>
+          <div class="form-group">
+            <label for="input-frequency">Frequency</label>
+            <input type="number" id="input-frequency" name="frequency" min="1" step="1" placeholder="Number of purchases" required>
+          </div>
+          <div class="form-group">
+            <label for="input-monetary">Monetary</label>
+            <input type="number" id="input-monetary" name="monetary" min="0" step="0.01" placeholder="Total spend amount" required>
+          </div>
+          <button type="submit" class="btn-predict">Predict Segment</button>
+        </form>
+
+        <div id="prediction-result" class="prediction-result hidden">
+          <div class="result-card">
+            <div class="result-row">
+              <span class="result-label">Predicted Customer Segment</span>
+              <span class="result-segment-badge" id="result-segment">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">RFM Score</span>
+              <span class="result-value" id="result-rfm-score">—</span>
+            </div>
+            <div class="result-row result-row-recommendation">
+              <span class="result-label">Business Recommendation</span>
+              <p class="result-recommendation" id="result-recommendation">—</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Business Insights -->
+    <section class="insights-section" aria-label="Business insights">
+      <h2 class="card-title">Business Insights</h2>
+      <p class="card-subtitle">Actionable recommendations based on your customer segments</p>
+
+      <div class="insights-grid" id="insights-grid">
+        <article class="insight-card">
+          <p class="insight-label">Largest Customer Segment</p>
+          <p class="insight-value" id="insight-largest-segment">—</p>
+          <p class="insight-recommendation" id="insight-largest-segment-rec">Loading insights...</p>
+        </article>
+
+        <article class="insight-card">
+          <p class="insight-label">Highest Revenue Segment</p>
+          <p class="insight-value" id="insight-highest-revenue">—</p>
+          <p class="insight-recommendation" id="insight-highest-revenue-rec"></p>
+        </article>
+
+        <article class="insight-card">
+          <p class="insight-label">Lowest Revenue Segment</p>
+          <p class="insight-value" id="insight-lowest-revenue">—</p>
+          <p class="insight-recommendation" id="insight-lowest-revenue-rec"></p>
+        </article>
+
+        <article class="insight-card">
+          <p class="insight-label">Average Customer Spend</p>
+          <p class="insight-value" id="insight-avg-spend">—</p>
+          <p class="insight-recommendation" id="insight-avg-spend-rec"></p>
+        </article>
+
+        <article class="insight-card">
+          <p class="insight-label">Customers At Risk</p>
+          <p class="insight-value" id="insight-at-risk">—</p>
+          <p class="insight-recommendation" id="insight-at-risk-rec"></p>
+        </article>
+
+        <article class="insight-card">
+          <p class="insight-label">Champions Percentage</p>
+          <p class="insight-value" id="insight-champions-pct">—</p>
+          <p class="insight-recommendation" id="insight-champions-pct-rec"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+<footer class="footer">
+    Customer Segmentation Dashboard © 2026
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
